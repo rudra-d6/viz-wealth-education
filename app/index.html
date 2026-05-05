@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wealth &amp; Education Explorer — 7CCSMSDV</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- D3 v7 and topojson-client are bundled locally in app/lib/ so this app
+       runs offline and on lab workstations without external network access.
+       No build step required: open this file in WebStorm's built-in server,
+       or any static file server (e.g. `python -m http.server` from the
+       project root). -->
+  <script src="lib/d3.v7.min.js"></script>
+  <script src="lib/topojson-client.v3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Wealth &amp; Education Explorer</h1>
+    <p class="subtitle">
+      Mean International Wealth Index (IWI) vs. UNESCO/World Bank education indicators · 1999–2023 ·
+      <span class="meta-source">Sources: <a href="https://globaldatalab.org/wealth/" target="_blank">Global Data Lab</a>,
+      <a href="https://www.kaggle.com/datasets/bushraqurban/world-education-dataset/data" target="_blank">World Education Dataset (Kaggle)</a></span>
+    </p>
+  </header>
+
+  <main>
+    <!-- Top row: map (Panel A) + scatter (Panel B) + control sidebar -->
+    <section class="row">
+      <div id="panel-map" class="panel">
+        <h2>A · Choropleth — National IWI</h2>
+        <p class="panel-hint">Hover or click a country to highlight it in all panels.</p>
+        <svg id="map"></svg>
+      </div>
+
+      <div id="panel-scatter" class="panel">
+        <h2>B · Scatterplot — IWI vs <span id="indicator-label">Tertiary enrolment</span></h2>
+        <p class="panel-hint">Each circle is a country. Area ∝ population (proxy: # subnational regions).</p>
+        <svg id="scatter"></svg>
+      </div>
+
+      <aside id="controls" class="panel">
+        <h2>Controls</h2>
+
+        <label for="year-slider">Year: <span id="year-label">2014</span></label>
+        <input type="range" id="year-slider" min="1999" max="2023" value="2014" step="1" />
+
+        <label for="indicator-select">Education indicator:</label>
+        <select id="indicator-select">
+          <option value="school_enrol_tertiary_pct" selected>Tertiary enrolment (%)</option>
+          <option value="school_enrol_secondary_pct">Secondary enrolment (%)</option>
+          <option value="school_enrol_primary_pct">Primary enrolment (%)</option>
+          <option value="pri_comp_rate_pct">Primary completion (%)</option>
+          <option value="gov_exp_pct_gdp">Gov. spending (% GDP)</option>
+          <option value="lit_rate_adult_pct">Adult literacy (%)</option>
+          <option value="pupil_teacher_primary">Pupil-teacher (primary)</option>
+          <option value="pupil_teacher_secondary">Pupil-teacher (secondary)</option>
+        </select>
+
+        <fieldset>
+          <legend>Continents</legend>
+          <label><input type="checkbox" class="continent-toggle" value="Africa" checked /> <span class="dot" data-continent="Africa"></span> Africa</label>
+          <label><input type="checkbox" class="continent-toggle" value="Asia/Pacific" checked /> <span class="dot" data-continent="Asia/Pacific"></span> Asia/Pacific</label>
+          <label><input type="checkbox" class="continent-toggle" value="America" checked /> <span class="dot" data-continent="America"></span> America</label>
+          <label><input type="checkbox" class="continent-toggle" value="Europe" checked /> <span class="dot" data-continent="Europe"></span> Europe</label>
+        </fieldset>
+
+        <div id="selection-info">
+          <h3>Selection</h3>
+          <p id="sel-empty" class="muted">Hover or click a country.</p>
+          <div id="sel-detail" hidden>
+            <p class="sel-name"></p>
+            <p class="sel-continent muted"></p>
+            <ul class="sel-stats"></ul>
+            <button id="clear-sel">Clear selection</button>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          Brushing-and-linking: hovering or clicking a country highlights it in every panel
+          (Heer &amp; Shneiderman 2012). Clicking again or pressing <kbd>Esc</kbd> clears the lock.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Bottom row: dispersion strip (Panel C) -->
+    <section class="row">
+      <div id="panel-strip" class="panel wide">
+        <h2>C · Subnational dispersion — IWI of regions within selected country</h2>
+        <p class="panel-hint">Each dot is one admin-1 region. The vertical tick is the national mean.</p>
+        <svg id="strip"></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Code: D3 v7 · TopoJSON: <a href="https://github.com/topojson/world-atlas" target="_blank">world-atlas</a> ·
+       7CCSMSDV individual project, May 2026.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

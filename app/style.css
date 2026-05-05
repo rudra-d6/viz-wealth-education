@@ -1,0 +1,171 @@
+/* Wealth & Education Explorer — base styles */
+:root {
+  --bg: #fdfaf2;
+  --panel: #ffffff;
+  --ink: #1d1d1d;
+  --muted: #666;
+  --border: #d8d4c8;
+  --accent: #e8302a;
+  --grid: #ececec;
+
+  /* Continent palette — qualitative, colour-blind safe (Tableau 10 subset) */
+  --c-africa: #d4684f;
+  --c-asia: #f6c558;
+  --c-america: #5b9bd5;
+  --c-europe: #6a4c93;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+header {
+  padding: 16px 24px 8px;
+  border-bottom: 1px solid var(--border);
+}
+header h1 { margin: 0 0 4px; font-size: 22px; }
+.subtitle { margin: 0; color: var(--muted); font-size: 12px; }
+.subtitle a { color: var(--muted); }
+
+main { padding: 16px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 0.55fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.row:has(.wide) { grid-template-columns: 1fr; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.panel.wide { width: 100%; }
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.panel-hint { margin: 0 0 8px; color: var(--muted); font-size: 11px; }
+
+#map, #scatter, #strip { width: 100%; flex: 1; min-height: 0; }
+#map { height: 320px; }
+#scatter { height: 320px; }
+#strip { height: 220px; }
+
+/* Controls sidebar */
+#controls { gap: 8px; }
+#controls label { display: block; font-weight: 500; margin-top: 6px; }
+#controls input[type=range] { width: 100%; }
+#controls select { width: 100%; padding: 4px 6px; font-size: 13px; }
+#controls fieldset { border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; margin: 6px 0; }
+#controls fieldset legend { font-size: 12px; color: var(--muted); padding: 0 4px; }
+#controls fieldset label { font-weight: 400; display: flex; align-items: center; gap: 6px; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot[data-continent='Africa']        { background: var(--c-africa); }
+.dot[data-continent='Asia/Pacific']  { background: var(--c-asia); }
+.dot[data-continent='America']       { background: var(--c-america); }
+.dot[data-continent='Europe']        { background: var(--c-europe); }
+
+#selection-info { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px; }
+#selection-info h3 { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
+#selection-info .muted { color: var(--muted); font-style: italic; font-size: 12px; }
+.sel-name { font-weight: 600; margin: 4px 0 0; }
+.sel-continent { margin: 2px 0 6px; font-size: 12px; }
+.sel-stats { margin: 4px 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink); }
+.sel-stats li { padding: 1px 0; }
+.sel-stats li b { display: inline-block; min-width: 110px; color: var(--muted); font-weight: 500; }
+#clear-sel {
+  margin-top: 6px; font-size: 11px; padding: 3px 8px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 3px; cursor: pointer;
+}
+#clear-sel:hover { background: #f0eada; }
+
+.footer-note {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+}
+.footer-note kbd {
+  background: var(--bg); border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 3px; font-size: 10px; padding: 0 4px;
+}
+
+footer { padding: 8px 24px 16px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--border); }
+footer a { color: var(--muted); }
+
+/* SVG-specific */
+.country-shape {
+  stroke: #ffffff;
+  stroke-width: 0.5;
+  cursor: pointer;
+  transition: filter 120ms;
+}
+.country-shape.no-data { fill: #efe7d3; }
+.country-shape.dimmed { opacity: 0.25; }
+.country-shape.selected { stroke: var(--accent); stroke-width: 2; }
+
+.bubble {
+  cursor: pointer;
+  stroke: #1d1d1d;
+  stroke-width: 0.6;
+  fill-opacity: 0.78;
+  transition: fill-opacity 120ms;
+}
+.bubble.dimmed { fill-opacity: 0.12; stroke-opacity: 0.3; }
+.bubble.selected { stroke: var(--accent); stroke-width: 2.5; fill-opacity: 1; }
+
+.axis text { font-size: 10px; fill: var(--muted); }
+.axis line, .axis path { stroke: var(--border); }
+.grid line { stroke: var(--grid); stroke-dasharray: 2 2; }
+.axis-label { font-size: 11px; fill: var(--ink); }
+
+.region-dot {
+  cursor: pointer;
+  stroke: #1d1d1d;
+  stroke-width: 0.6;
+  fill-opacity: 0.85;
+}
+.national-tick {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* Tooltip */
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  max-width: 240px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  opacity: 0;
+  transition: opacity 100ms;
+  z-index: 1000;
+}
+.tooltip.visible { opacity: 1; }
+.tooltip strong { display: block; margin-bottom: 2px; }
+.tooltip dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+.tooltip dt { color: var(--muted); }
+.tooltip dd { margin: 0; }

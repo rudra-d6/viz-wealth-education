@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="'Comic Sans MS', 'Marker Felt', 'Segoe Script', cursive" font-size="13">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.4"/>
+    </filter>
+    <filter id="rougher" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.2"/>
+    </filter>
+    <linearGradient id="diverge" x1="0" x2="1">
+      <stop offset="0%" stop-color="#762a83"/>
+      <stop offset="50%" stop-color="#f7f7f7"/>
+      <stop offset="100%" stop-color="#1b7837"/>
+    </linearGradient>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="720" fill="#fdfaf2"/>
+
+  <!-- title -->
+  <text x="20" y="32" font-size="22" fill="#222" font-weight="bold">Design 2 — Within-Country Inequality Beeswarm</text>
+  <text x="20" y="52" font-size="13" fill="#555" font-style="italic">Countries sorted by subnational dispersion • answers Q2</text>
+  <line x1="20" y1="60" x2="980" y2="60" stroke="#222" stroke-width="1" filter="url(#rough)"/>
+
+  <!-- main panel -->
+  <g filter="url(#rough)">
+    <rect x="30" y="80" width="760" height="560" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  </g>
+
+  <!-- y-axis -->
+  <line x1="180" y1="100" x2="180" y2="620" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+  <text x="35" y="98" font-size="11" font-weight="bold" fill="#222">Country (sorted ↑ by within-country IWI range)</text>
+
+  <!-- x-axis -->
+  <line x1="180" y1="620" x2="770" y2="620" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+  <text x="180" y="640" font-size="10" fill="#444">0</text>
+  <text x="290" y="640" font-size="10" fill="#444">20</text>
+  <text x="400" y="640" font-size="10" fill="#444">40</text>
+  <text x="510" y="640" font-size="10" fill="#444">60</text>
+  <text x="620" y="640" font-size="10" fill="#444">80</text>
+  <text x="755" y="640" font-size="10" fill="#444">100</text>
+  <text x="430" y="660" font-size="11" fill="#222">IWI score (0–100) →</text>
+
+  <!-- ROWS - each is a country with its subnational regions -->
+  <!-- Most equal at top -->
+  <g font-size="10" fill="#222">
+    <!-- Row 1: Slovenia-like (most equal) -->
+    <text x="170" y="125" text-anchor="end">Slovenia</text>
+    <line x1="180" y1="121" x2="780" y2="121" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="685" cy="121" r="5" fill="#1b7837" opacity="0.8"/>
+      <circle cx="690" cy="121" r="5" fill="#1b7837" opacity="0.8"/>
+      <circle cx="697" cy="121" r="5" fill="#1b7837" opacity="0.8"/>
+      <circle cx="702" cy="121" r="5" fill="#1b7837" opacity="0.8"/>
+      <circle cx="708" cy="121" r="5" fill="#1b7837" opacity="0.8"/>
+      <circle cx="712" cy="121" r="5" fill="#1b7837" opacity="0.8"/>
+    </g>
+    <line x1="697" y1="113" x2="697" y2="129" stroke="#222" stroke-width="2"/>
+    <text x="780" y="125" fill="#666" font-size="9">range = 5</text>
+
+    <!-- Row 2 -->
+    <text x="170" y="158" text-anchor="end">Estonia</text>
+    <line x1="180" y1="154" x2="780" y2="154" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="635" cy="154" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="645" cy="154" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="655" cy="154" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="668" cy="154" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="675" cy="154" r="5" fill="#5aae61" opacity="0.8"/>
+    </g>
+    <line x1="655" y1="146" x2="655" y2="162" stroke="#222" stroke-width="2"/>
+
+    <!-- Row 3 -->
+    <text x="170" y="191" text-anchor="end">Vietnam</text>
+    <line x1="180" y1="187" x2="780" y2="187" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="425" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="438" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="445" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="455" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="465" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="475" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+      <circle cx="485" cy="187" r="5" fill="#5aae61" opacity="0.8"/>
+    </g>
+    <line x1="455" y1="179" x2="455" y2="195" stroke="#222" stroke-width="2"/>
+
+    <!-- ... more rows ... -->
+    <text x="170" y="224" text-anchor="end">Egypt</text>
+    <line x1="180" y1="220" x2="780" y2="220" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="445" cy="220" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="460" cy="220" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="478" cy="220" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="495" cy="220" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="512" cy="220" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="528" cy="220" r="5" fill="#a6dba0" opacity="0.85"/>
+    </g>
+    <line x1="486" y1="212" x2="486" y2="228" stroke="#222" stroke-width="2"/>
+
+    <text x="170" y="257" text-anchor="end">Indonesia</text>
+    <line x1="180" y1="253" x2="780" y2="253" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="395" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="415" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="438" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="460" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="478" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="495" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="515" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+      <circle cx="538" cy="253" r="5" fill="#a6dba0" opacity="0.85"/>
+    </g>
+    <line x1="466" y1="245" x2="466" y2="261" stroke="#222" stroke-width="2"/>
+
+    <text x="170" y="290" text-anchor="end">Mexico</text>
+    <line x1="180" y1="286" x2="780" y2="286" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="430" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+      <circle cx="455" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+      <circle cx="478" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+      <circle cx="500" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+      <circle cx="528" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+      <circle cx="555" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+      <circle cx="585" cy="286" r="5" fill="#e7d4e8" opacity="0.85"/>
+    </g>
+    <line x1="504" y1="278" x2="504" y2="294" stroke="#222" stroke-width="2"/>
+
+    <text x="170" y="323" text-anchor="end">Brazil</text>
+    <line x1="180" y1="319" x2="780" y2="319" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="380" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="410" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="445" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="475" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="510" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="540" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="565" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="595" cy="319" r="5" fill="#c2a5cf" opacity="0.85"/>
+    </g>
+    <line x1="490" y1="311" x2="490" y2="327" stroke="#222" stroke-width="2"/>
+
+    <!-- HIGHLIGHTED ROW -->
+    <text x="170" y="356" text-anchor="end" font-weight="bold" fill="#e8302a">India ★</text>
+    <rect x="180" y="340" width="600" height="32" fill="#fef0eb" stroke="#e8302a" stroke-width="1" filter="url(#rough)"/>
+    <g filter="url(#rougher)">
+      <circle cx="295" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="335" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="380" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="425" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="470" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="510" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="555" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="595" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+      <circle cx="635" cy="356" r="5" fill="#c2a5cf" opacity="0.85"/>
+    </g>
+    <line x1="475" y1="346" x2="475" y2="366" stroke="#222" stroke-width="2.5"/>
+    <text x="780" y="360" fill="#e8302a" font-size="9" font-weight="bold">range = 26</text>
+
+    <text x="170" y="389" text-anchor="end">Nigeria</text>
+    <line x1="180" y1="385" x2="780" y2="385" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="240" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="290" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="340" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="395" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="445" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="500" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="540" cy="385" r="5" fill="#762a83" opacity="0.85"/>
+    </g>
+    <line x1="395" y1="377" x2="395" y2="393" stroke="#222" stroke-width="2"/>
+
+    <text x="170" y="422" text-anchor="end">Kenya</text>
+    <line x1="180" y1="418" x2="780" y2="418" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="255" cy="418" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="305" cy="418" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="365" cy="418" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="430" cy="418" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="495" cy="418" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="555" cy="418" r="5" fill="#762a83" opacity="0.85"/>
+    </g>
+    <line x1="397" y1="410" x2="397" y2="426" stroke="#222" stroke-width="2"/>
+
+    <text x="170" y="455" text-anchor="end">Ethiopia</text>
+    <line x1="180" y1="451" x2="780" y2="451" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="220" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="265" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="320" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="385" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="440" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="500" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="565" cy="451" r="5" fill="#762a83" opacity="0.85"/>
+    </g>
+    <line x1="385" y1="443" x2="385" y2="459" stroke="#222" stroke-width="2"/>
+
+    <text x="170" y="488" text-anchor="end">Mozambique</text>
+    <line x1="180" y1="484" x2="780" y2="484" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="200" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="245" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="305" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="380" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="445" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="525" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="600" cy="484" r="5" fill="#762a83" opacity="0.85"/>
+    </g>
+    <line x1="386" y1="476" x2="386" y2="492" stroke="#222" stroke-width="2"/>
+
+    <!-- bottom: most unequal -->
+    <text x="170" y="525" text-anchor="end" font-weight="bold">↓ South Africa</text>
+    <line x1="180" y1="521" x2="780" y2="521" stroke="#eee" stroke-width="0.8"/>
+    <g filter="url(#rougher)">
+      <circle cx="195" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="245" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="320" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="410" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="510" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="595" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="680" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+      <circle cx="730" cy="521" r="5" fill="#762a83" opacity="0.85"/>
+    </g>
+    <line x1="465" y1="513" x2="465" y2="529" stroke="#222" stroke-width="2.5"/>
+    <text x="780" y="525" fill="#e8302a" font-size="9" font-weight="bold">range = 53</text>
+  </g>
+
+  <!-- vertical line annotation showing tick = national mean -->
+  <text x="220" y="585" font-size="10" fill="#444">| = national mean</text>
+  <line x1="208" y1="580" x2="208" y2="592" stroke="#222" stroke-width="2"/>
+  <text x="350" y="585" font-size="10" fill="#444">○ = subnational region (one per admin-1 area)</text>
+  <text x="700" y="585" font-size="10" fill="#444" font-style="italic">~9 regions / country (median)</text>
+
+  <!-- color legend (right) -->
+  <g transform="translate(810,80)">
+    <text x="0" y="15" font-size="11" font-weight="bold" fill="#222">Row colour:</text>
+    <text x="0" y="30" font-size="10" fill="#444">primary completion %</text>
+    <text x="0" y="44" font-size="10" fill="#444">residual after IWI</text>
+    <rect x="0" y="55" width="120" height="14" fill="url(#diverge)" stroke="#222" stroke-width="0.5" filter="url(#rough)"/>
+    <text x="0" y="84" font-size="9" fill="#762a83">below expected</text>
+    <text x="78" y="84" font-size="9" fill="#1b7837">above</text>
+
+    <text x="0" y="120" font-size="11" font-weight="bold" fill="#222">Sort by:</text>
+    <rect x="0" y="128" width="120" height="22" fill="#f4f0e6" stroke="#222" filter="url(#rough)"/>
+    <text x="6" y="143" font-size="10">range ▾</text>
+    <text x="0" y="170" font-size="9" fill="#666">• range (default)</text>
+    <text x="0" y="183" font-size="9" fill="#666">• std deviation</text>
+    <text x="0" y="196" font-size="9" fill="#666">• IQR</text>
+    <text x="0" y="209" font-size="9" fill="#666">• national mean</text>
+
+    <text x="0" y="245" font-size="11" font-weight="bold" fill="#222">Year: 2014</text>
+    <line x1="0" y1="258" x2="120" y2="258" stroke="#222" stroke-width="1.5" filter="url(#rough)"/>
+    <circle cx="78" cy="258" r="6" fill="#e8302a" stroke="#222" filter="url(#rough)"/>
+
+    <rect x="0" y="290" width="160" height="240" fill="#fef9e7" stroke="#222" stroke-width="0.5" filter="url(#rough)"/>
+    <text x="6" y="307" font-size="10" font-weight="bold" fill="#222">Reading the chart:</text>
+    <text x="6" y="324" font-size="9.5" fill="#333">• Top rows = wealth-equal</text>
+    <text x="6" y="338" font-size="9.5" fill="#333">  countries (compact dots).</text>
+    <text x="6" y="356" font-size="9.5" fill="#333">• Bottom rows = unequal</text>
+    <text x="6" y="370" font-size="9.5" fill="#333">  countries (spread dots).</text>
+    <text x="6" y="388" font-size="9.5" fill="#333">• Row colour answers Q2:</text>
+    <text x="6" y="402" font-size="9.5" fill="#333">  do unequal countries</text>
+    <text x="6" y="416" font-size="9.5" fill="#333">  systematically over- or</text>
+    <text x="6" y="430" font-size="9.5" fill="#333">  under-perform on</text>
+    <text x="6" y="444" font-size="9.5" fill="#333">  education?</text>
+    <text x="6" y="468" font-size="9.5" fill="#333">• Brushing along x-axis</text>
+    <text x="6" y="482" font-size="9.5" fill="#333">  highlights any country</text>
+    <text x="6" y="496" font-size="9.5" fill="#333">  whose distribution</text>
+    <text x="6" y="510" font-size="9.5" fill="#333">  overlaps the brush.</text>
+  </g>
+
+  <!-- Marks/Channels callout -->
+  <g transform="translate(20,650)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#222">Marks &amp; channels</text>
+    <text x="0" y="18" font-size="11" fill="#333">Y position → rank of inequality (the question variable made structural — sort by Q2)</text>
+    <text x="0" y="34" font-size="11" fill="#333">X position → IWI score; the spread along x = the answer to "how unequal?"</text>
+    <text x="0" y="50" font-size="11" fill="#333">Diverging hue → education residual (purple/green; deviation from expected — Munzner)</text>
+  </g>
+</svg>

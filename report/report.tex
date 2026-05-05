@@ -1,0 +1,146 @@
+% =================================================================
+% 7CCSMSDV Individual Project — VGTC two-column short paper
+% Track 2: Global Wealth · Submitted May 2026
+%
+% Compile with pdflatex + bibtex (or use Overleaf with vgtc.cls).
+% This file targets vgtc.cls available from
+% https://tc.computer.org/vgtc/publications/conference/
+% If you do not have vgtc.cls locally, change the documentclass line
+% to `\documentclass[twocolumn]{IEEEtran}` for an equivalent layout.
+% =================================================================
+
+\documentclass[journal]{vgtc}                % VGTC two-column journal-style
+% \documentclass[conference]{vgtc}           % alt: conference style
+% \documentclass[twocolumn,9pt]{IEEEtran}    % fallback if vgtc.cls absent
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{Beneath the National Average:\\ Subnational Wealth Dispersion as a Lens on Wealth--Education Trends}
+
+\author{Rudra}
+\affiliation{King's College London \\ 7CCSMSDV Introduction to Data Visualization}
+
+\teaser{
+  \centering
+  \includegraphics[width=\linewidth]{figures/teaser.pdf}
+  \caption{The implemented webapp. Three coordinated panels: (A) world choropleth of national IWI; (B) scatterplot of IWI against a chosen education indicator, with bubbles coloured by continent; (C) regional IWI distribution within the selected country, revealing the within-country dispersion that national-only views collapse.}
+  \label{fig:teaser}
+}
+
+\abstract{
+The relationship between national wealth and educational outcomes is most often visualised at country granularity, treating each nation as a single point and so collapsing the substantial heterogeneity that exists \emph{within} countries. We exploit the subnational granularity of the Global Data Lab International Wealth Index (IWI) alongside national UNESCO/World Bank education indicators (1999--2023) to ask not only \emph{how do wealth and education co-vary across countries?}, but also \emph{does within-country wealth dispersion itself shape national education outcomes?}. We propose three coordinated visualisation designs and implement one as a D3 webapp combining a choropleth, scatterplot, and per-country dispersion strip with brushing-and-linking interaction.
+}
+
+\keywords{wealth inequality, education, choropleth, coordinated views, D3.}
+
+\begin{document}
+\maketitle
+
+% --------------------------------------------------------------- 1
+\section{Introduction}
+\label{sec:intro}
+
+Hans Rosling's bubble charts popularised the now-canonical view of wealth and human development as a country-level scatterplot \cite{rosling2010}. The form is intuitive but information-lossy: each country becomes a single point per year, and any dispersion of wealth or wellbeing within the country is averaged away. Yet wealth distribution within countries is precisely where redistributive policy operates, and it is plausibly a third variable shaping the wealth--education relationship that classical scatterplots cannot show.
+
+This project addresses that gap. The Global Data Lab IWI dataset includes 1{,}494 subnational rows (median 9 admin-1 regions per country, median within-country range 26.2 of 100 IWI points) alongside its 132 national rows. Combined with eight UNESCO/World Bank education indicators for the same countries 1999--2023, this enables a visualisation that places dispersion alongside the conventional scatter view. We follow the marks-and-channels theory of Bertin \cite{bertin1983} and Munzner \cite{munzner2014}, the perceptual-precedence ordering of Mackinlay \cite{mackinlay1986}, and the brushing-and-linking idiom of Heer and Shneiderman \cite{heer2012}.
+
+% --------------------------------------------------------------- 2
+\section{Part~1: Analytics}
+\label{sec:analytics}
+
+\subsection{Research questions}
+\noindent\textbf{Q1} (provided). \emph{Analyse the relation between wealth and education. Are there detectable trends?}
+
+\noindent\textbf{Q2}. \emph{To what extent does within-country wealth inequality---measured as the dispersion of subnational IWI scores---relate to national education outcomes? Do more wealth-equal countries achieve systematically better education indicators at the same level of average wealth?}
+
+\noindent\textbf{Q3}. \emph{How has the wealth--education relationship evolved 1999--2023, and have countries with high subnational wealth dispersion converged on, or diverged from, the trajectories of more wealth-equal countries?}
+
+Q2 turns the dataset's most distinctive feature---subnational granularity---into an explanatory variable. Q3 layers temporality onto Q2, asking whether the wealth--education relationship is universal or contingent on within-country distribution.
+
+\subsection{Datasets}
+The wealth dataset is the GDL Mean International Wealth Index (IWI), an asset-based 0--100 score derived from durable goods, housing quality, and service access \cite{smits2015,gdl}. Unlike GDP per capita, IWI tracks the resources directly available to households for consumption decisions including education, and is comparable across place and time \cite{smits2015}. Coverage: 133 countries, 1992--2023, 132 national + 1{,}494 subnational rows across Africa (651), Asia/Pacific (564), the Americas (337) and Europe (74). Education data are eight indicators from UNESCO Institute for Statistics and the World Bank, compiled on Kaggle by Qurban \cite{qurban,unesco}: government education spending (\% GDP), adult literacy (\%), primary completion (\%), pupil--teacher ratios at primary and secondary, and enrolment rates at primary, secondary and tertiary. Joining wealth and education on ISO~3166-1 alpha-3 codes plus year yields 2{,}255 country-year observations across 130 countries.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Indicator coverage in the wealth--education join (n=2{,}255 country-years). Densest indicators retained for visualisation.}
+\label{tab:coverage}
+\begin{tabular}{lr@{\hspace{1.5em}}r}
+\toprule
+Indicator & Non-null & \% \\
+\midrule
+School enrolment, primary (\%)        & 1{,}997 & 89 \\
+Government spending (\% GDP)          & 1{,}681 & 75 \\
+Primary completion (\%)               & 1{,}621 & 72 \\
+School enrolment, secondary (\%)      & 1{,}612 & 71 \\
+School enrolment, tertiary (\%)       & 1{,}558 & 69 \\
+Pupil--teacher ratio, primary         & 1{,}441 & 64 \\
+Pupil--teacher ratio, secondary       &   969 & 43 \\
+Adult literacy (\%)                   &   586 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dataset relationships}
+The two sources are scale-asymmetric: wealth has both national and subnational granularity, education only national. We exploit the asymmetry rather than discarding it. For Q1 we use the conventional national join. For Q2 we collapse the subnational rows into a per-country-year \emph{dispersion} statistic (range, std, IQR), then plot dispersion alongside the national scatter point. For Q3 we add the year dimension. Wealth and education are bidirectionally related: assets enable schooling, and schooling raises long-run earnings; the visualisations therefore present structure rather than asserting causation. Limitations: (i) IWI excludes most high-income economies; conclusions apply to developing and middle-income contexts. (ii) The Kaggle education compilation is cited alongside the underlying World Bank/UNESCO sources.
+
+% --------------------------------------------------------------- 3
+\section{Part~2: Design}
+\label{sec:design}
+
+We sketched three designs, each grounded in marks-and-channels theory \cite{bertin1983,mackinlay1986,munzner2014}, and each anchored against a published exemplar.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/design1_explorer.pdf}
+  \caption{\textbf{Design 1.} Coordinated wealth-education explorer: choropleth (A), scatterplot (B) and subnational dispersion strip (C), linked by brushing.}
+  \label{fig:d1}
+\end{figure}
+
+\noindent\textbf{Design 1: Coordinated Explorer (Fig.~\ref{fig:d1}).} Three linked panels. Panel~A is a Natural Earth choropleth coloured by national IWI on a sequential viridis scale (perceptually uniform). Panel~B is a scatterplot of IWI against a chosen education indicator, one circle per country, area proportional to a population proxy (number of subnational regions reported), hue assigned to continent. Panel~C is a 1D strip plot of the regional IWI values within whichever country is hovered or clicked, with the national mean drawn as a red tick. Position carries the two primary variables, exploiting Mackinlay's ordering of channel effectiveness for quantitative attributes \cite{mackinlay1986}. Hue is used only categorically (four continents---within Bertin's recommended limit). Interactions: a year slider, an indicator dropdown, a continent filter, and brushing-and-linking on country selection \cite{heer2012}. \emph{Improves on Gapminder} by adding Panel~C; improves on the Our World in Data Grapher \cite{owid} by adding both geographic context and within-country granularity.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/design2_beeswarm.pdf}
+  \caption{\textbf{Design 2.} Within-country inequality beeswarm. Countries sorted by subnational IWI range; each row's dots are admin-1 regions; row colour encodes education residual.}
+  \label{fig:d2}
+\end{figure}
+
+\noindent\textbf{Design 2: Inequality Beeswarm (Fig.~\ref{fig:d2}).} Countries are ordered along the y-axis by within-country IWI range, so the answer to Q2 becomes a structural property of the chart: most wealth-equal countries cluster at the top, least equal at the bottom. Each row plots its admin-1 regions as small dots along x, jittered if overlapping, with a tick at the national mean. Row colour encodes a country's residual on a primary-completion-vs-IWI regression on a diverging purple--green scale \cite{munzner2014}, exposing whether unequal countries systematically over- or under-perform on education. Beeswarm preserves region identity that boxplots discard. \emph{Improves on} GDL's per-country choropleths \cite{gdl-maps} which display only one country at a time.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/design3_trajectories.pdf}
+  \caption{\textbf{Design 3.} Trajectory small multiples. Each panel is a connected scatterplot of one country's path through (IWI, tertiary enrolment) space 1999--2023; saturation rises with year; arrowheads encode direction.}
+  \label{fig:d3}
+\end{figure}
+
+\noindent\textbf{Design 3: Trajectory Small Multiples (Fig.~\ref{fig:d3}).} A grid of connected scatterplots after Fairfield's NYT graphic \cite{fairfield2010}; each small multiple shows one country's trajectory through (IWI, tertiary enrolment) space 1999--2023. Year is encoded as colour saturation (light $\rightarrow$ dark), direction as arrowheads. Small multiples enable cross-country comparison without the memory burden of single-frame animation \cite{tufte2001}. Curated countries are chosen to span trajectory archetypes (fast-riser, plateau, divergence). \emph{Improves on} animated bubble charts which require the viewer to memorise prior frames.
+
+\textbf{Why Design~1 was chosen for implementation.} Design~1 supports all three research questions in a single interface, contains the strongest creativity hook (Panel~C is what Gapminder cannot show), maps cleanly to taught theory (brushing-and-linking, mark-channel selection), and decomposes into well-known D3 idioms whose sources are publicly documented and adaptable.
+
+% --------------------------------------------------------------- 4
+\section{Part~3: Implementation}
+\label{sec:impl}
+
+\textbf{Data processing} (\texttt{data\_pipeline.py}). The wealth CSV is wide on years; we melt it into long form and split by Level (\textsc{National} vs.~\textsc{Subnat}). For each country-year we aggregate the subnational rows into descriptive statistics (count, min, max, std, IQR, range). We left-join the national series onto the education table on \texttt{(ISO\_Code, year)}; education country-years without IWI are retained for tooltip use but excluded from the scatter view. Numeric ISO~3166-1 codes are resolved with \texttt{pycountry} so country shapes can be matched to the world-atlas TopoJSON whose features are keyed by numeric id. The output is a single \texttt{processed.json} ($\approx$2.9~MB), country-keyed for $O(1)$ client-side lookup. No imputation is performed; missing data are simply absent (handled in the UI by greying countries on the choropleth and omitting them from the scatter).
+
+\textbf{Webapp.} Built in D3~v7 with \texttt{topojson-client} for map rendering. Both libraries are bundled locally, so the page runs offline on lab workstations. The three panels are SVG groups in a CSS-grid layout. State is held in a single object (year, indicator, active continents, hovered ISO, selected ISO); any change triggers a \texttt{redraw()} that updates marks across all three panels. The choropleth is the standard \texttt{geoNaturalEarth1} projection with country shapes joined to IWI by numeric ISO id. The scatterplot rebuilds on every frame because the visible country set changes with year, indicator, and continent filter. The strip plot rebuilds when the focus country changes. \textbf{Interaction features:} a year slider, indicator dropdown, continent toggles, hover-to-highlight, click-to-lock, \textsc{Esc}-to-clear, and rich tooltips. Hover dims nothing (preserving cross-country comparison); click dims non-selected bubbles (focusing attention on the locked country). This pattern follows Heer and Shneiderman's recommendation for differentiating transient and committed selection states \cite{heer2012}.
+
+\textbf{Code attribution.} The map projection follows the standard d3 idiom from the d3-geo documentation \cite{d3geo}; all other code in \texttt{main.js} is original.
+
+% --------------------------------------------------------------- 5
+\section{Discussion and Limitations}
+The implemented design exposes information that conventional country-bubble charts collapse: regional dispersion within countries varies by an entire order of magnitude across the dataset (range 5--53 IWI points), and Panel~C makes this visible at a glance for any country a user inspects. The strongest limitation is that education indicators are national only, so we cannot directly probe whether \emph{poorer regions} have worse schools---only whether the \emph{distribution} of regional wealth correlates with national educational outcomes. A natural extension would supplement education with subnational data from the GDL Subnational HDI database \cite{smits2019shdi}, enabling a fully subnational version of the same explorer.
+
+% --------------------------------------------------------------- bibliography
+\bibliographystyle{abbrv-doi}
+\bibliography{report}
+
+\end{document}

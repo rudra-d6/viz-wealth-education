@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="'Comic Sans MS', 'Marker Felt', 'Segoe Script', cursive" font-size="13">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.4"/>
+    </filter>
+    <filter id="rougher" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="13"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.2"/>
+    </filter>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="720" fill="#fdfaf2"/>
+
+  <!-- title -->
+  <text x="20" y="32" font-size="22" fill="#222" font-weight="bold">Design 3 — Trajectory Small Multiples</text>
+  <text x="20" y="52" font-size="13" fill="#555" font-style="italic">Connected scatterplot grid 1999→2023 • answers Q3</text>
+  <line x1="20" y1="60" x2="980" y2="60" stroke="#222" stroke-width="1" filter="url(#rough)"/>
+
+  <!-- 4 x 3 grid of small multiples -->
+  <g font-size="10" fill="#222">
+
+    <!-- Row 1 -->
+    <g transform="translate(30,90)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Vietnam · fast riser</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <text x="195" y="138" font-size="8" fill="#666">IWI →</text>
+      <text x="6" y="80" font-size="8" fill="#666" transform="rotate(-90,6,80)">tertiary %</text>
+      <!-- trajectory line, low-saturation start, high-saturation end -->
+      <path d="M40,118 C 60,108 80,100 100,90 C 120,80 145,68 175,52" fill="none" stroke="#1f78b4" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <!-- year dots, saturation increases -->
+      <circle cx="40" cy="118" r="3" fill="#cce0ee"/>
+      <circle cx="60" cy="113" r="3" fill="#9ec3da"/>
+      <circle cx="80" cy="105" r="3" fill="#6da5c8"/>
+      <circle cx="100" cy="92" r="3" fill="#4488b8"/>
+      <circle cx="125" cy="80" r="3" fill="#2769a4"/>
+      <circle cx="155" cy="65" r="3" fill="#1f5a90"/>
+      <circle cx="175" cy="52" r="4" fill="#0d3d6a" stroke="#222" stroke-width="0.5"/>
+      <text x="178" y="50" font-size="8" fill="#222">2023</text>
+      <text x="32" y="128" font-size="8" fill="#666">1999</text>
+      <!-- arrow on path -->
+      <path d="M165,58 L173,52" stroke="#0d3d6a" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(270,90)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Bangladesh · steady gain</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M35,120 C 60,115 90,108 120,98 C 145,88 165,80 178,72" fill="none" stroke="#33a02c" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="35" cy="120" r="3" fill="#d8edd5"/>
+      <circle cx="55" cy="116" r="3" fill="#a8d4a3"/>
+      <circle cx="85" cy="110" r="3" fill="#79bb71"/>
+      <circle cx="120" cy="98" r="3" fill="#4a9942"/>
+      <circle cx="155" cy="83" r="3" fill="#2d7728"/>
+      <circle cx="178" cy="72" r="4" fill="#1a5318" stroke="#222" stroke-width="0.5"/>
+      <text x="181" y="70" font-size="8" fill="#222">2023</text>
+      <path d="M170,78 L177,72" stroke="#1a5318" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(510,90)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Brazil · plateau then dip</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M55,90 Q 100,65 130,55 Q 160,55 175,75" fill="none" stroke="#e31a1c" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="55" cy="90" r="3" fill="#f5c4c5"/>
+      <circle cx="80" cy="78" r="3" fill="#ee8788"/>
+      <circle cx="105" cy="68" r="3" fill="#dc4849"/>
+      <circle cx="130" cy="55" r="3" fill="#b41213"/>
+      <circle cx="155" cy="62" r="3" fill="#8e0e0f"/>
+      <circle cx="175" cy="75" r="4" fill="#5e0708" stroke="#222" stroke-width="0.5"/>
+      <text x="178" y="78" font-size="8" fill="#222">2023</text>
+      <path d="M168,73 L175,75" stroke="#5e0708" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(750,90)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Egypt · slow climb</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M50,118 C 80,114 105,108 130,98 C 155,90 170,82 178,76" fill="none" stroke="#ff7f00" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="50" cy="118" r="3" fill="#fde0c2"/>
+      <circle cx="80" cy="114" r="3" fill="#ffaa6b"/>
+      <circle cx="105" cy="108" r="3" fill="#fa8830"/>
+      <circle cx="130" cy="98" r="3" fill="#cd6300"/>
+      <circle cx="155" cy="90" r="3" fill="#9a4900"/>
+      <circle cx="178" cy="76" r="4" fill="#5a2b00" stroke="#222" stroke-width="0.5"/>
+      <text x="181" y="80" font-size="8" fill="#222">2023</text>
+      <path d="M170,82 L177,76" stroke="#5a2b00" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(30,250)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">India · convergence path</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M35,118 C 60,108 85,98 110,85 C 135,75 160,65 180,55" fill="none" stroke="#6a3d9a" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="35" cy="118" r="3" fill="#d6c8e2"/>
+      <circle cx="60" cy="108" r="3" fill="#a890c2"/>
+      <circle cx="85" cy="98" r="3" fill="#7a58a2"/>
+      <circle cx="110" cy="85" r="3" fill="#4d2c84"/>
+      <circle cx="140" cy="73" r="3" fill="#352060"/>
+      <circle cx="180" cy="55" r="4" fill="#221340" stroke="#222" stroke-width="0.5"/>
+      <text x="183" y="55" font-size="8" fill="#222">2023</text>
+      <path d="M170,60 L178,55" stroke="#221340" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(270,250)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Nigeria · stagnant</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M50,115 Q 70,108 90,108 Q 130,112 160,108" fill="none" stroke="#b15928" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="50" cy="115" r="3" fill="#e9d5c4"/>
+      <circle cx="75" cy="110" r="3" fill="#d3a890"/>
+      <circle cx="100" cy="108" r="3" fill="#b87a55"/>
+      <circle cx="125" cy="110" r="3" fill="#985830"/>
+      <circle cx="160" cy="108" r="4" fill="#6b3914" stroke="#222" stroke-width="0.5"/>
+      <text x="163" y="106" font-size="8" fill="#222">2023</text>
+      <path d="M152,108 L158,108" stroke="#6b3914" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(510,250)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Indonesia · gradual</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M40,115 C 65,108 95,100 125,88 C 150,80 170,75 180,72" fill="none" stroke="#1f78b4" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="40" cy="115" r="3" fill="#cce0ee"/>
+      <circle cx="65" cy="108" r="3" fill="#9ec3da"/>
+      <circle cx="95" cy="100" r="3" fill="#6da5c8"/>
+      <circle cx="125" cy="88" r="3" fill="#4488b8"/>
+      <circle cx="180" cy="72" r="4" fill="#0d3d6a" stroke="#222" stroke-width="0.5"/>
+      <text x="183" y="72" font-size="8" fill="#222">2023</text>
+      <path d="M170,75 L178,72" stroke="#0d3d6a" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(750,250)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Mexico · gentle gain</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M70,90 C 100,82 130,76 165,68" fill="none" stroke="#33a02c" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="70" cy="90" r="3" fill="#d8edd5"/>
+      <circle cx="100" cy="82" r="3" fill="#a8d4a3"/>
+      <circle cx="130" cy="76" r="3" fill="#79bb71"/>
+      <circle cx="165" cy="68" r="4" fill="#1a5318" stroke="#222" stroke-width="0.5"/>
+      <text x="168" y="68" font-size="8" fill="#222">2023</text>
+      <path d="M158,71 L164,68" stroke="#1a5318" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(30,410)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Ethiopia · low base, fast</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M35,123 C 50,118 70,108 95,93 C 110,80 125,72 140,68" fill="none" stroke="#e31a1c" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="35" cy="123" r="3" fill="#f5c4c5"/>
+      <circle cx="55" cy="115" r="3" fill="#ee8788"/>
+      <circle cx="80" cy="100" r="3" fill="#dc4849"/>
+      <circle cx="115" cy="80" r="3" fill="#b41213"/>
+      <circle cx="140" cy="68" r="4" fill="#5e0708" stroke="#222" stroke-width="0.5"/>
+      <text x="143" y="68" font-size="8" fill="#222">2023</text>
+      <path d="M133,73 L139,68" stroke="#5e0708" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(270,410)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Kenya · steady</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M40,118 C 70,110 100,100 130,88 C 150,82 165,78 175,75" fill="none" stroke="#ff7f00" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="40" cy="118" r="3" fill="#fde0c2"/>
+      <circle cx="70" cy="110" r="3" fill="#ffaa6b"/>
+      <circle cx="100" cy="100" r="3" fill="#fa8830"/>
+      <circle cx="130" cy="88" r="3" fill="#cd6300"/>
+      <circle cx="175" cy="75" r="4" fill="#5a2b00" stroke="#222" stroke-width="0.5"/>
+      <text x="178" y="75" font-size="8" fill="#222">2023</text>
+      <path d="M167,78 L173,75" stroke="#5a2b00" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(510,410)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">South Africa · turbulent</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M55,72 Q 100,65 110,80 Q 130,90 145,82 Q 160,73 175,68" fill="none" stroke="#6a3d9a" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="55" cy="72" r="3" fill="#d6c8e2"/>
+      <circle cx="85" cy="68" r="3" fill="#a890c2"/>
+      <circle cx="110" cy="80" r="3" fill="#7a58a2"/>
+      <circle cx="135" cy="86" r="3" fill="#4d2c84"/>
+      <circle cx="175" cy="68" r="4" fill="#221340" stroke="#222" stroke-width="0.5"/>
+      <text x="178" y="68" font-size="8" fill="#222">2023</text>
+      <path d="M167,70 L173,68" stroke="#221340" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+
+    <g transform="translate(750,410)">
+      <rect width="220" height="140" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+      <text x="10" y="16" font-weight="bold">Estonia · stable high</text>
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#444" filter="url(#rough)"/>
+      <line x1="20" y1="40" x2="20" y2="125" stroke="#444" filter="url(#rough)"/>
+      <path d="M150,55 Q 165,50 175,48" fill="none" stroke="#b15928" stroke-width="2" stroke-linecap="round" filter="url(#rough)" opacity="0.85"/>
+      <circle cx="140" cy="58" r="3" fill="#e9d5c4"/>
+      <circle cx="155" cy="55" r="3" fill="#d3a890"/>
+      <circle cx="165" cy="52" r="3" fill="#b87a55"/>
+      <circle cx="175" cy="48" r="4" fill="#6b3914" stroke="#222" stroke-width="0.5"/>
+      <text x="178" y="50" font-size="8" fill="#222">2023</text>
+      <path d="M168,50 L174,48" stroke="#6b3914" stroke-width="2" marker-end="url(#arrow3)"/>
+    </g>
+  </g>
+
+  <!-- bottom: time-scrubber and details -->
+  <g transform="translate(30,580)">
+    <rect width="940" height="120" fill="#fff" stroke="#222" stroke-width="1.2" filter="url(#rough)"/>
+    <text x="14" y="22" font-weight="bold" fill="#222" font-size="13">Global controls</text>
+
+    <text x="14" y="48" font-size="11" fill="#222">Year scrub:  1999</text>
+    <line x1="120" y1="48" x2="700" y2="48" stroke="#222" stroke-width="1.5" filter="url(#rough)"/>
+    <circle cx="540" cy="48" r="6" fill="#e8302a" stroke="#222" filter="url(#rough)"/>
+    <text x="525" y="65" font-size="10" fill="#e8302a">2014</text>
+    <text x="710" y="51" font-size="11" fill="#222">2023</text>
+
+    <text x="14" y="85" font-size="11" fill="#222">Y-axis indicator:</text>
+    <rect x="125" y="73" width="160" height="20" fill="#f4f0e6" stroke="#222" filter="url(#rough)"/>
+    <text x="132" y="87" font-size="10">tertiary enrolment % ▾</text>
+
+    <text x="320" y="85" font-size="11" fill="#222">Sort small multiples by:</text>
+    <rect x="465" y="73" width="160" height="20" fill="#f4f0e6" stroke="#222" filter="url(#rough)"/>
+    <text x="472" y="87" font-size="10">Δ tertiary 1999→2023 ▾</text>
+
+    <text x="14" y="110" font-size="10" fill="#666" font-style="italic">Click any small multiple → expands into Design 1's coordinated explorer view for that country.</text>
+  </g>
+
+  <!-- annotation pointing at India -->
+  <path d="M250,300 C 280,310 290,320 290,330" fill="none" stroke="#222" stroke-width="0.8" filter="url(#rough)" marker-end="url(#arrow3)"/>
+  <text x="208" y="298" font-size="9" fill="#444">colour saturation</text>
+  <text x="208" y="310" font-size="9" fill="#444">↑ with year</text>
+
+  <!-- Marks/Channels callout placed at the top right -->
+  <g transform="translate(20,675)">
+    <text x="0" y="0" font-size="11" font-weight="bold" fill="#222">Marks &amp; channels:</text>
+    <text x="125" y="0" font-size="11" fill="#333">Position (x, y) → IWI &amp; education · Hue → continent · Saturation → time (1999 pale, 2023 saturated) · Arrow → trajectory direction (Fairfield 2010, Haroz et al.)</text>
+  </g>
+</svg>

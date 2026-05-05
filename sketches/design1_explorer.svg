@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="'Comic Sans MS', 'Marker Felt', 'Segoe Script', cursive" font-size="13">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.6"/>
+    </filter>
+    <filter id="rougher" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <!-- paper background -->
+  <rect width="1000" height="720" fill="#fdfaf2"/>
+
+  <!-- title -->
+  <text x="20" y="32" font-size="22" fill="#222" font-weight="bold">Design 1 — Coordinated Wealth-Education Explorer</text>
+  <text x="20" y="52" font-size="13" fill="#555" font-style="italic">Three linked panels • brushing &amp; linking • answers Q1, Q2, Q3</text>
+  <line x1="20" y1="60" x2="980" y2="60" stroke="#222" stroke-width="1" filter="url(#rough)"/>
+
+  <!-- Panel A: Choropleth -->
+  <g filter="url(#rough)">
+    <rect x="30" y="80" width="380" height="240" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  </g>
+  <text x="40" y="100" font-size="14" font-weight="bold" fill="#222">A · Choropleth · IWI by country</text>
+
+  <!-- Sketchy world continents -->
+  <g filter="url(#rougher)" stroke="#222" stroke-width="1" fill-opacity="0.85">
+    <!-- N America -->
+    <path d="M70,140 L130,130 L155,160 L140,200 L100,210 L65,180 z" fill="#fde0a8"/>
+    <!-- S America -->
+    <path d="M125,215 L155,210 L165,260 L140,290 L120,275 z" fill="#fab46c"/>
+    <!-- Europe -->
+    <path d="M205,135 L240,130 L255,150 L240,170 L210,168 z" fill="#a8c8e0"/>
+    <!-- Africa -->
+    <path d="M210,180 L260,178 L275,235 L240,275 L210,260 L200,215 z" fill="#d4684f"/>
+    <!-- Asia -->
+    <path d="M255,135 L355,130 L380,170 L370,210 L290,210 L260,180 z" fill="#f6c558"/>
+    <!-- Oceania -->
+    <path d="M335,245 L375,240 L385,265 L355,275 z" fill="#bcd58f"/>
+  </g>
+
+  <!-- Choropleth legend -->
+  <g transform="translate(50,295)">
+    <text x="0" y="0" font-size="11" fill="#444">Low IWI</text>
+    <rect x="55" y="-10" width="200" height="10" fill="url(#viridis)" filter="url(#rough)"/>
+    <linearGradient id="viridis" x1="0" x2="1">
+      <stop offset="0%" stop-color="#440154"/>
+      <stop offset="50%" stop-color="#21918c"/>
+      <stop offset="100%" stop-color="#fde725"/>
+    </linearGradient>
+    <text x="260" y="0" font-size="11" fill="#444">High IWI (100)</text>
+  </g>
+
+  <!-- Panel B: Scatterplot -->
+  <g filter="url(#rough)">
+    <rect x="430" y="80" width="380" height="240" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  </g>
+  <text x="440" y="100" font-size="14" font-weight="bold" fill="#222">B · Scatterplot · IWI vs Education indicator</text>
+
+  <!-- Axes -->
+  <g stroke="#222" stroke-width="1.2" filter="url(#rough)">
+    <line x1="470" y1="290" x2="790" y2="290"/>
+    <line x1="470" y1="290" x2="470" y2="120"/>
+  </g>
+  <text x="630" y="312" font-size="11" fill="#222">National IWI score (0–100) →</text>
+  <text x="445" y="200" font-size="11" fill="#222" transform="rotate(-90,445,200)">↑ Tertiary enrolment %</text>
+
+  <!-- Bubbles - sized by population, coloured by continent -->
+  <g filter="url(#rough)" opacity="0.78">
+    <circle cx="510" cy="270" r="8"  fill="#d4684f" stroke="#222" stroke-width="0.8"/>  <!-- Africa low IWI -->
+    <circle cx="530" cy="255" r="14" fill="#d4684f" stroke="#222" stroke-width="0.8"/>
+    <circle cx="555" cy="240" r="9"  fill="#d4684f" stroke="#222" stroke-width="0.8"/>
+    <circle cx="585" cy="220" r="22" fill="#f6c558" stroke="#222" stroke-width="0.8"/>  <!-- Asia mid IWI big pop -->
+    <circle cx="600" cy="200" r="12" fill="#fab46c" stroke="#222" stroke-width="0.8"/>  <!-- America -->
+    <circle cx="640" cy="175" r="9"  fill="#fab46c" stroke="#222" stroke-width="0.8"/>
+    <circle cx="670" cy="155" r="11" fill="#a8c8e0" stroke="#222" stroke-width="0.8"/>  <!-- Europe -->
+    <circle cx="705" cy="140" r="10" fill="#a8c8e0" stroke="#222" stroke-width="0.8"/>
+    <circle cx="735" cy="135" r="8"  fill="#a8c8e0" stroke="#222" stroke-width="0.8"/>
+    <circle cx="618" cy="232" r="14" fill="#f6c558" stroke="#222" stroke-width="0.8"/>
+    <circle cx="555" cy="262" r="7"  fill="#bcd58f" stroke="#222" stroke-width="0.8"/>
+  </g>
+  <!-- highlighted (selected) bubble -->
+  <circle cx="585" cy="220" r="26" fill="none" stroke="#e8302a" stroke-width="2.5" stroke-dasharray="4 3" filter="url(#rough)"/>
+  <text x="615" y="217" font-size="11" fill="#e8302a">selected: India</text>
+
+  <!-- Continent legend -->
+  <g transform="translate(700,120)" font-size="10">
+    <text x="0" y="-3" font-weight="bold" fill="#222">Continent</text>
+    <circle cx="6" cy="8" r="5" fill="#d4684f"/><text x="16" y="11">Africa</text>
+    <circle cx="6" cy="22" r="5" fill="#f6c558"/><text x="16" y="25">Asia/Pac.</text>
+    <circle cx="6" cy="36" r="5" fill="#fab46c"/><text x="16" y="39">America</text>
+    <circle cx="6" cy="50" r="5" fill="#a8c8e0"/><text x="16" y="53">Europe</text>
+    <text x="0" y="70" fill="#666">○ size ∝ pop.</text>
+  </g>
+
+  <!-- Linking arrow A ↔ B -->
+  <path d="M310 200 C 360 200 380 200 430 200" fill="none" stroke="#e8302a" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" filter="url(#rough)"/>
+  <path d="M430 220 C 380 220 360 220 310 220" fill="none" stroke="#e8302a" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" filter="url(#rough)"/>
+  <text x="335" y="195" font-size="10" fill="#e8302a">brushing &amp; linking</text>
+
+  <!-- Panel C: Dispersion strip -->
+  <g filter="url(#rough)">
+    <rect x="30" y="345" width="780" height="180" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  </g>
+  <text x="40" y="365" font-size="14" font-weight="bold" fill="#222">C · Subnational dispersion strip · regional IWI within selected country</text>
+  <text x="40" y="383" font-size="11" fill="#666" font-style="italic">Reveals what the national point in B necessarily collapses.</text>
+
+  <!-- strip axis -->
+  <g stroke="#222" stroke-width="1" filter="url(#rough)">
+    <line x1="80" y1="475" x2="780" y2="475"/>
+    <line x1="80" y1="475" x2="80" y2="465"/>
+    <line x1="780" y1="475" x2="780" y2="465"/>
+    <line x1="430" y1="475" x2="430" y2="465"/>
+  </g>
+  <text x="74" y="495" font-size="10" fill="#444">0</text>
+  <text x="420" y="495" font-size="10" fill="#444">50</text>
+  <text x="770" y="495" font-size="10" fill="#444">100</text>
+  <text x="380" y="510" font-size="11" fill="#444">IWI score (0–100)</text>
+
+  <!-- regions for selected country, jittered -->
+  <g fill="#f6c558" stroke="#222" stroke-width="0.8" opacity="0.85" filter="url(#rough)">
+    <circle cx="180" cy="438" r="8"/>
+    <circle cx="245" cy="448" r="8"/>
+    <circle cx="290" cy="430" r="8"/>
+    <circle cx="335" cy="445" r="8"/>
+    <circle cx="380" cy="438" r="8"/>
+    <circle cx="430" cy="448" r="8"/>
+    <circle cx="510" cy="432" r="8"/>
+    <circle cx="585" cy="445" r="8"/>
+    <circle cx="640" cy="438" r="8"/>
+  </g>
+  <!-- national mean tick -->
+  <line x1="425" y1="410" x2="425" y2="455" stroke="#e8302a" stroke-width="3" filter="url(#rough)"/>
+  <text x="430" y="408" font-size="11" fill="#e8302a" font-weight="bold">national mean</text>
+
+  <!-- annotations on strip -->
+  <text x="100" y="425" font-size="10" fill="#444" font-style="italic">poorest region</text>
+  <text x="600" y="425" font-size="10" fill="#444" font-style="italic">wealthiest region</text>
+  <path d="M170 430 L155 415" stroke="#444" stroke-width="0.8" filter="url(#rough)"/>
+  <path d="M635 430 L650 415" stroke="#444" stroke-width="0.8" filter="url(#rough)"/>
+
+  <!-- Range annotation -->
+  <path d="M180 470 Q 180 482 200 482 L 615 482 Q 640 482 640 470" fill="none" stroke="#444" stroke-width="0.8" filter="url(#rough)"/>
+  <text x="350" y="498" font-size="10" fill="#444">range = 26 pts ≈ Q2 inequality measure</text>
+
+  <!-- Controls panel right side -->
+  <g filter="url(#rough)">
+    <rect x="830" y="80" width="150" height="445" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  </g>
+  <text x="840" y="100" font-size="13" font-weight="bold" fill="#222">Controls</text>
+
+  <!-- Year slider -->
+  <text x="840" y="130" font-size="11" fill="#222">Year: 2014</text>
+  <line x1="840" y1="145" x2="970" y2="145" stroke="#222" stroke-width="1.5" filter="url(#rough)"/>
+  <circle cx="920" cy="145" r="6" fill="#e8302a" stroke="#222" stroke-width="1" filter="url(#rough)"/>
+  <text x="838" y="160" font-size="9" fill="#666">1999</text>
+  <text x="958" y="160" font-size="9" fill="#666">2023</text>
+
+  <!-- Indicator dropdown -->
+  <text x="840" y="195" font-size="11" fill="#222">Education indicator:</text>
+  <rect x="840" y="205" width="130" height="22" fill="#f4f0e6" stroke="#222" stroke-width="1" filter="url(#rough)"/>
+  <text x="848" y="220" font-size="11" fill="#222">Tertiary enrolment ▾</text>
+  <text x="845" y="245" font-size="9" fill="#666">• Primary enrol.</text>
+  <text x="845" y="258" font-size="9" fill="#666">• Primary completion</text>
+  <text x="845" y="271" font-size="9" fill="#666">• Secondary enrol.</text>
+  <text x="845" y="284" font-size="9" fill="#666">• Spending (% GDP)</text>
+
+  <!-- Continent toggles -->
+  <text x="840" y="315" font-size="11" fill="#222">Show continents:</text>
+  <g font-size="10">
+    <rect x="840" y="324" width="11" height="11" fill="#d4684f" stroke="#222" filter="url(#rough)"/><text x="857" y="334">Africa ✓</text>
+    <rect x="840" y="340" width="11" height="11" fill="#f6c558" stroke="#222" filter="url(#rough)"/><text x="857" y="350">Asia/Pacific ✓</text>
+    <rect x="840" y="356" width="11" height="11" fill="#fab46c" stroke="#222" filter="url(#rough)"/><text x="857" y="366">America ✓</text>
+    <rect x="840" y="372" width="11" height="11" fill="#a8c8e0" stroke="#222" filter="url(#rough)"/><text x="857" y="382">Europe ✓</text>
+  </g>
+
+  <!-- Selected -->
+  <text x="840" y="415" font-size="11" fill="#222" font-weight="bold">Selected:</text>
+  <text x="840" y="432" font-size="11" fill="#e8302a">India 🇮🇳</text>
+  <text x="840" y="448" font-size="9" fill="#666">9 regions • range 26.2</text>
+  <text x="840" y="461" font-size="9" fill="#666">Tertiary 28.1%</text>
+  <text x="840" y="474" font-size="9" fill="#666">Click again to clear</text>
+
+  <!-- Marks/Channels callout -->
+  <g transform="translate(20,545)">
+    <text x="0" y="0" font-size="13" font-weight="bold" fill="#222">Marks &amp; channels</text>
+    <text x="0" y="18" font-size="11" fill="#333">Position (x, y) → IWI &amp; education (most precise channel — Mackinlay 1986)</text>
+    <text x="0" y="34" font-size="11" fill="#333">Hue → continent (categorical; 4 cats, within Bertin's recommended limit)</text>
+    <text x="0" y="50" font-size="11" fill="#333">Size → population (less precise; appropriate for contextual variable)</text>
+    <text x="0" y="66" font-size="11" fill="#333">Sequential colour scale → IWI on choropleth (viridis: perceptually uniform)</text>
+    <text x="0" y="82" font-size="11" fill="#333">Spatial position → geography (Panel A); 1D position → distribution (Panel C)</text>
+  </g>
+
+  <text x="20" y="700" font-size="11" fill="#888" font-style="italic">Improves on Gapminder (Panel C reveals dispersion that bubble charts collapse) and OWID Grapher (adds geographic and within-country granularity).</text>
+</svg>
